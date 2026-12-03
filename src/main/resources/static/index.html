@@ -1,0 +1,1015 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BusGo - Bus Booking Management</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        body {
+            background: #f3f6fc;
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: #24344d;
+            font-size: 17px;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #142d4e, #244f80);
+            padding: 18px 0;
+        }
+
+        .navbar-brand {
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .nav-link {
+            font-size: 17px;
+            font-weight: 600;
+            margin: 0 8px;
+        }
+
+        .nav-link:hover {
+            color: #ffffff !important;
+            opacity: 0.85;
+        }
+
+        main {
+            min-height: 85vh;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #1d4ed8, #4f46e5);
+            color: white;
+            padding: 32px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 25px rgba(30, 64, 175, 0.15);
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 18px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .stat-card {
+            border: none;
+            border-radius: 18px;
+            min-height: 155px;
+            box-shadow: 0 5px 20px rgba(20, 40, 80, 0.07);
+            transition: 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: 800;
+            margin-top: 12px;
+        }
+
+        .stat-icon {
+            font-size: 30px;
+        }
+
+        .card {
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(20, 40, 80, 0.05);
+            overflow: hidden;
+        }
+
+        .card-header {
+            background: #ffffff;
+            font-size: 20px;
+            font-weight: 750;
+            padding: 20px;
+            border-bottom: 1px solid #e8edf5;
+        }
+
+        .card-body {
+            padding: 24px;
+        }
+
+        h2 {
+            font-size: 30px;
+            font-weight: 800;
+        }
+
+        .form-label {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .form-control,
+        .form-select {
+            font-size: 17px;
+            padding: 13px 15px;
+            border-radius: 11px;
+            border: 1px solid #d7dfeb;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+        }
+
+        .btn {
+            font-size: 16px;
+            font-weight: 700;
+            padding: 11px 18px;
+            border-radius: 10px;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            border-color: #2563eb;
+        }
+
+        .btn-success {
+            background: #16a34a;
+            border-color: #16a34a;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            border-color: #dc3545;
+        }
+
+        .btn-secondary {
+            background: #64748b;
+            border-color: #64748b;
+        }
+
+        .table {
+            font-size: 16px;
+            margin-bottom: 0;
+        }
+
+        .table thead th {
+            background: #eaf0fb;
+            color: #243b5a;
+            font-weight: 800;
+            padding: 18px 15px;
+            white-space: nowrap;
+        }
+
+        .table tbody td {
+            padding: 17px 15px;
+            vertical-align: middle;
+        }
+
+        .table tbody tr:hover {
+            background: #f7faff;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .action-buttons .btn {
+            padding: 8px 14px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .status-badge.confirmed {
+            color: #166534;
+            background: #dcfce7;
+        }
+
+        .status-badge.cancelled {
+            color: #991b1b;
+            background: #fee2e2;
+        }
+
+        .status-badge.pending {
+            color: #92400e;
+            background: #fef3c7;
+        }
+
+        /* BOOKING ID */
+
+        .booking-id-field {
+            background: #f1f5f9 !important;
+            color: #1d4ed8;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .booking-id-info {
+            color: #64748b;
+            font-size: 14px;
+            margin-top: 7px;
+        }
+
+        /* SEATS */
+
+        .seat-card {
+            margin-top: 20px;
+            background: #ffffff;
+            border: 1px solid #e1e8f0;
+            border-radius: 16px;
+            padding: 22px;
+        }
+
+        .seat-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin: 15px 0 20px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+
+        .legend-box {
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+        }
+
+        .legend-available {
+            background: #22c55e;
+        }
+
+        .legend-selected {
+            background: #3b82f6;
+        }
+
+        .legend-booked {
+            background: #ef4444;
+        }
+
+        .driver-box {
+            text-align: center;
+            background: #dbeafe;
+            border: 1px solid #bfdbfe;
+            color: #1e40af;
+            border-radius: 12px;
+            padding: 14px;
+            font-size: 18px;
+            font-weight: 800;
+            max-width: 350px;
+            margin: 0 auto 25px;
+        }
+
+        .seat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 65px);
+            gap: 14px;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .seat {
+            height: 58px;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 800;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .seat.available {
+            background: #dcfce7;
+            color: #166534;
+            border-color: #86efac;
+        }
+
+        .seat.available:hover {
+            background: #22c55e;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .seat.selected {
+            background: #3b82f6;
+            color: white;
+            border-color: #1d4ed8;
+        }
+
+        .seat.booked {
+            background: #fee2e2;
+            color: #991b1b;
+            border-color: #fca5a5;
+            cursor: not-allowed;
+        }
+
+        .seat-empty-message {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 17px;
+        }
+
+        #selectedSeatDisplay {
+            background: #eff6ff;
+            color: #1d4ed8;
+            padding: 12px 18px;
+            border-radius: 10px;
+            display: inline-block;
+            font-size: 18px;
+            font-weight: 800;
+            margin-top: 12px;
+        }
+
+        .message-box {
+            margin-bottom: 20px;
+        }
+
+        .filter-card {
+            margin-bottom: 25px;
+        }
+
+        .search-result-count {
+            font-size: 17px;
+            font-weight: 700;
+            color: #475569;
+            margin-top: 18px;
+        }
+
+        footer {
+            margin-top: 50px;
+            background: #142d4e;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 22px;
+            }
+
+            .hero h1 {
+                font-size: 25px;
+            }
+
+            .stat-value {
+                font-size: 30px;
+            }
+
+            .seat-grid {
+                grid-template-columns: repeat(4, 55px);
+                gap: 10px;
+            }
+
+            .seat {
+                height: 50px;
+            }
+
+            .card-body {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+
+        <a class="navbar-brand" href="#">
+            🚌 BusGo
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMenu">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="javascript:void(0)"
+                       onclick="showDashboard()">
+                        📊 Dashboard
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="javascript:void(0)"
+                       onclick="showNewBooking()">
+                        ➕ New Booking
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="javascript:void(0)"
+                       onclick="showAllBookings()">
+                        📋 All Bookings
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/api-guide.html">
+                        📘 API Guide
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-4">
+
+    <!-- HERO -->
+    <div class="hero">
+        <h1>BusGo Booking Management</h1>
+        <p class="mb-0">
+            Manage bookings, passengers, seats, journeys and fares.
+        </p>
+    </div>
+
+    <!-- SUCCESS / ERROR MESSAGES -->
+    <div id="alertBox"></div>
+
+    <!-- ===================================== -->
+    <!-- DASHBOARD -->
+    <!-- ===================================== -->
+
+    <section id="dashboardSection" class="section active">
+
+        <div class="mb-4">
+            <h2>Dashboard</h2>
+            <p class="text-secondary">
+                Your bus booking overview at a glance.
+            </p>
+        </div>
+
+        <div class="row g-4 mb-4">
+
+            <div class="col-12 col-md-6 col-xl-3">
+                <div class="card stat-card border-start border-primary border-5">
+                    <div class="card-body">
+                        <div class="stat-label">Total Bookings</div>
+                        <div class="stat-value text-primary" id="totalBookings">
+                            0
+                        </div>
+                        <div class="stat-icon">📋</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-xl-3">
+                <div class="card stat-card border-start border-success border-5">
+                    <div class="card-body">
+                        <div class="stat-label">Today's Bookings</div>
+                        <div class="stat-value text-success" id="todayBookings">
+                            0
+                        </div>
+                        <div class="stat-icon">📅</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-xl-3">
+                <div class="card stat-card border-start border-warning border-5">
+                    <div class="card-body">
+                        <div class="stat-label">Total Fare</div>
+                        <div class="stat-value text-warning" id="totalFare">
+                            ₹0
+                        </div>
+                        <div class="stat-icon">💰</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-xl-3">
+                <div class="card stat-card border-start border-danger border-5">
+                    <div class="card-body">
+                        <div class="stat-label">Upcoming Journeys</div>
+                        <div class="stat-value text-danger" id="upcomingJourneys">
+                            0
+                        </div>
+                        <div class="stat-icon">🚌</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RECENT BOOKINGS -->
+        <div class="card">
+
+            <div class="card-header">
+                📌 Recent Bookings
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Passenger</th>
+                            <th>Bus Number</th>
+                            <th>Route</th>
+                            <th>Date</th>
+                            <th>Seat</th>
+                            <th>Fare</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recentBookingsTable">
+                        <tr>
+                            <td colspan="8" class="text-center text-secondary">
+                                Loading bookings...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ===================================== -->
+    <!-- NEW BOOKING -->
+    <!-- ===================================== -->
+
+    <section id="bookingFormSection" class="section">
+
+        <div class="mb-4">
+            <h2 id="bookingFormTitle">New Bus Booking</h2>
+            <p class="text-secondary">
+                Enter passenger and journey details to create a booking.
+            </p>
+        </div>
+
+        <div class="card">
+
+            <div class="card-header">
+                🚌 Passenger & Journey Details
+            </div>
+
+            <div class="card-body">
+
+                <form id="busBookingForm">
+
+                    <div class="row g-4">
+
+                        <!-- Database ID -->
+                        <input type="hidden" id="bookingId">
+
+                        <!-- BOOKING ID -->
+                        <div class="col-12 col-md-6">
+                            <label class="form-label" for="bookingDisplayId">
+                                Booking ID
+                            </label>
+
+                            <input type="text"
+                                   class="form-control booking-id-field"
+                                   id="bookingDisplayId"
+                                   value="Generated after confirmation"
+                                   readonly>
+
+                            <div class="booking-id-info">
+                                
+                            </div>
+                        </div>
+
+                        <!-- Passenger -->
+                        <div class="col-12 col-md-6">
+                            <label class="form-label" for="passengerName">
+                                Passenger Name
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   id="passengerName"
+                                   placeholder="Enter passenger name"
+                                   required>
+                        </div>
+
+                        <!-- Bus Number -->
+                        <div class="col-12 col-md-6">
+                            <label class="form-label" for="busNumber">
+                                Bus Number
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   id="busNumber"
+                                   placeholder="KA01AB1234"
+                                   required>
+                        </div>
+
+                        <!-- Bus Type -->
+                        <div class="col-12 col-md-6">
+                            <label class="form-label" for="busType">
+                                Bus Type
+                            </label>
+
+                            <select class="form-select" id="busType" required>
+                                <option value="">Select Bus Type</option>
+                                <option value="NON_SLEEPER">Non-Sleeper</option>
+                                <option value="SLEEPER">Sleeper</option>
+                            </select>
+                        </div>
+
+                        <!-- Source -->
+                        <div class="col-12 col-md-6">
+                            <label class="form-label" for="source">
+                                Source
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   id="source"
+                                   placeholder="Departure city"
+                                   required>
+                        </div>
+
+                        <!-- Destination -->
+                        <div class="col-12 col-md-6">
+                            <label class="form-label" for="destination">
+                                Destination
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   id="destination"
+                                   placeholder="Arrival city"
+                                   required>
+                        </div>
+
+                        <!-- Date -->
+                        <div class="col-12 col-md-6">
+                            <label class="form-label" for="travelDate">
+                                Travel Date
+                            </label>
+
+                            <input type="date"
+                                   class="form-control"
+                                   id="travelDate"
+                                   required>
+                        </div>
+
+                        <!-- Seat Number -->
+                        <div class="col-12 col-md-6">
+                            <label class="form-label" for="seatNumber">
+                                Seat Number
+                            </label>
+
+                            <input type="number"
+                                   class="form-control"
+                                   id="seatNumber"
+                                   min="1"
+                                   max="40"
+                                   placeholder="Select a seat below"
+                                   readonly
+                                   required>
+                        </div>
+
+                        <!-- Fare -->
+                        <div class="col-12 col-md-6">
+                            <label class="form-label" for="ticketFare">
+                                Ticket Fare (₹)
+                            </label>
+
+                            <input type="number"
+                                   class="form-control"
+                                   id="ticketFare"
+                                   min="1"
+                                   placeholder="Fare will be calculated"
+                                   readonly
+                                   required>
+                        </div>
+
+                    </div>
+
+                    <!-- SEAT SELECTION -->
+                    <div class="seat-card">
+
+                        <h4 class="fw-bold mb-2">
+                            🪑 Select Your Seat
+                        </h4>
+
+                        <div class="seat-legend">
+
+                            <div class="legend-item">
+                                <span class="legend-box legend-available"></span>
+                                Available
+                            </div>
+
+                            <div class="legend-item">
+                                <span class="legend-box legend-selected"></span>
+                                Selected
+                            </div>
+
+                            <div class="legend-item">
+                                <span class="legend-box legend-booked"></span>
+                                Booked
+                            </div>
+
+                        </div>
+
+                        <div id="seatLayout">
+                            <p class="seat-empty-message">
+                                Enter bus number and travel date to load seats.
+                            </p>
+                        </div>
+
+                        <div id="selectedSeatDisplay">
+                            Selected Seat: None
+                        </div>
+
+                    </div>
+
+                    <!-- BUTTONS -->
+                    <div class="d-flex flex-wrap gap-3 mt-4">
+
+                        <button type="submit"
+                                class="btn btn-primary"
+                                id="saveBookingBtn">
+                            💾 Confirm Booking
+                        </button>
+
+                        <button type="button"
+                                class="btn btn-outline-secondary"
+                                onclick="showDashboard()">
+                            Cancel
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ===================================== -->
+    <!-- ALL BOOKINGS -->
+    <!-- ===================================== -->
+
+    <section id="allBookingsSection" class="section">
+
+        <div class="mb-4">
+            <h2>All Bookings</h2>
+            <p class="text-secondary">
+                Search, filter, sort, edit and delete bookings.
+            </p>
+        </div>
+
+        <!-- FILTER CARD -->
+        <div class="card filter-card">
+
+            <div class="card-header">
+                🔍 Search & Filter Bookings
+            </div>
+
+            <div class="card-body">
+
+                <!-- SEARCH -->
+                <div class="mb-4">
+                    <label class="form-label" for="bookingSearch">
+                        Search
+                    </label>
+
+                    <input type="text"
+                           class="form-control"
+                           id="bookingSearch"
+                           placeholder="Search ID, passenger, bus, route or seat...">
+                </div>
+
+                <div class="row g-3">
+
+                    <!-- BUS TYPE -->
+                    <div class="col-12 col-md-6 col-xl-3">
+                        <label class="form-label" for="filterBusType">
+                            Bus Type
+                        </label>
+
+                        <select class="form-select" id="filterBusType">
+                            <option value="">All Bus Types</option>
+                            <option value="NON_SLEEPER">Non-Sleeper</option>
+                            <option value="SLEEPER">Sleeper</option>
+                        </select>
+                    </div>
+
+                    <!-- DATE -->
+                    <div class="col-12 col-md-6 col-xl-3">
+                        <label class="form-label" for="filterTravelDate">
+                            Travel Date
+                        </label>
+
+                        <input type="date"
+                               class="form-control"
+                               id="filterTravelDate">
+                    </div>
+
+                    <!-- SOURCE -->
+                    <div class="col-12 col-md-6 col-xl-3">
+                        <label class="form-label" for="filterSource">
+                            Source
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               id="filterSource"
+                               placeholder="Filter source">
+                    </div>
+
+                    <!-- DESTINATION -->
+                    <div class="col-12 col-md-6 col-xl-3">
+                        <label class="form-label" for="filterDestination">
+                            Destination
+                        </label>
+
+                        <input type="text"
+                               class="form-control"
+                               id="filterDestination"
+                               placeholder="Filter destination">
+                    </div>
+
+                </div>
+
+                <!-- SORT & ACTIONS -->
+                <div class="row g-3 align-items-end mt-2">
+
+                    <div class="col-12 col-md-6 col-xl-5">
+                        <label class="form-label" for="bookingSort">
+                            Sort By
+                        </label>
+
+                        <select class="form-select" id="bookingSort">
+
+                            <option value="newest">
+                                Newest Booking First
+                            </option>
+
+                            <option value="oldest">
+                                Oldest Booking First
+                            </option>
+
+                            <option value="nameAsc">
+                                Passenger Name A–Z
+                            </option>
+
+                            <option value="nameDesc">
+                                Passenger Name Z–A
+                            </option>
+
+                            <option value="dateAsc">
+                                Travel Date Earliest
+                            </option>
+
+                            <option value="dateDesc">
+                                Travel Date Latest
+                            </option>
+
+                            <option value="fareAsc">
+                                Fare Low–High
+                            </option>
+
+                            <option value="fareDesc">
+                                Fare High–Low
+                            </option>
+
+                            <option value="busAsc">
+                                Bus Number A–Z
+                            </option>
+
+                        </select>
+                    </div>
+
+                    <div class="col-12 col-md-6 col-xl-7">
+                        <div class="d-flex flex-wrap gap-2">
+
+                            <button type="button"
+                                    class="btn btn-outline-secondary"
+                                    id="resetFiltersBtn">
+                                ↻ Reset Filters
+                            </button>
+
+                            <button type="button"
+                                    class="btn btn-success"
+                                    id="exportCSVBtn">
+                                📥 Export CSV
+                            </button>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="search-result-count"
+                     id="searchResultCount">
+                    0 bookings found
+                </div>
+
+            </div>
+        </div>
+
+        <!-- BOOKINGS TABLE -->
+        <div class="card">
+
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span>📋 Booking Records</span>
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Passenger</th>
+                            <th>Bus Number</th>
+                            <th>Type</th>
+                            <th>Source</th>
+                            <th>Destination</th>
+                            <th>Travel Date</th>
+                            <th>Seat</th>
+                            <th>Fare</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="allBookingsTable">
+                        <tr>
+                            <td colspan="11" class="text-center text-secondary">
+                                Loading bookings...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="text-center py-4">
+    <div class="container">
+        <p class="mb-1 fw-bold">🚌 BusGo Booking Management System</p>
+        <small>Spring Boot · REST API · H2 Database</small>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="/js/app.js"></script>
+
+</body>
+</html>
