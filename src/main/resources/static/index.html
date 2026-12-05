@@ -9,19 +9,16 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
           rel="stylesheet">
 
-    <link rel="stylesheet" href="/css/style.css">
-
     <style>
         body {
             background: #f3f6fc;
             font-family: "Segoe UI", Arial, sans-serif;
             color: #24344d;
-            font-size: 17px;
         }
 
         .navbar {
             background: linear-gradient(135deg, #142d4e, #244f80);
-            padding: 18px 0;
+            padding: 16px 0;
         }
 
         .navbar-brand {
@@ -30,14 +27,8 @@
         }
 
         .nav-link {
-            font-size: 17px;
             font-weight: 600;
             margin: 0 8px;
-        }
-
-        .nav-link:hover {
-            color: #ffffff !important;
-            opacity: 0.85;
         }
 
         main {
@@ -47,19 +38,15 @@
         .hero {
             background: linear-gradient(135deg, #1d4ed8, #4f46e5);
             color: white;
-            padding: 32px;
-            border-radius: 20px;
-            margin-bottom: 30px;
-            box-shadow: 0 8px 25px rgba(30, 64, 175, 0.15);
+            padding: 30px;
+            border-radius: 18px;
+            margin-bottom: 28px;
+            box-shadow: 0 8px 25px rgba(30, 64, 175, .15);
         }
 
         .hero h1 {
-            font-size: 32px;
+            font-size: 30px;
             font-weight: 800;
-        }
-
-        .hero p {
-            font-size: 18px;
         }
 
         .section {
@@ -70,46 +57,77 @@
             display: block;
         }
 
-        .stat-card {
-            border: none;
-            border-radius: 18px;
-            min-height: 155px;
-            box-shadow: 0 5px 20px rgba(20, 40, 80, 0.07);
-            transition: 0.2s;
+        h2 {
+            font-size: 24px;
+            font-weight: 800;
+            color: #10264a;
         }
 
-        .stat-card:hover {
-            transform: translateY(-4px);
+        .dashboard-heading {
+            margin: 18px 0;
+        }
+
+        .dashboard-heading p {
+            color: #718096;
+            font-size: 13px;
+            margin-bottom: 0;
+        }
+
+        .dashboard-stat {
+            min-height: 145px;
+            height: 100%;
+            border: 3px solid #1677ff;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 5px 14px rgba(20, 40, 80, .045);
+        }
+
+        .dashboard-stat .card-body {
+            padding: 25px;
         }
 
         .stat-label {
-            font-size: 16px;
-            color: #64748b;
+            color: #52627d;
+            font-size: 11px;
             font-weight: 600;
         }
 
         .stat-value {
-            font-size: 36px;
+            font-size: 25px;
             font-weight: 800;
             margin-top: 12px;
+            color: #1677ff;
         }
 
         .stat-icon {
-            font-size: 30px;
+            font-size: 20px;
+            margin-top: 8px;
         }
+
+        .stat-blue { border-color: #1677ff; }
+        .stat-blue .stat-value { color: #1677ff; }
+
+        .stat-green { border-color: #168b55; }
+        .stat-green .stat-value { color: #168b55; }
+
+        .stat-amber { border-color: #ffb900; }
+        .stat-amber .stat-value { color: #ffb900; }
+
+        .stat-violet { border-color: #f02f48; }
+        .stat-violet .stat-value { color: #f02f48; }
 
         .card {
             border: 1px solid #e2e8f0;
-            border-radius: 18px;
-            box-shadow: 0 5px 20px rgba(20, 40, 80, 0.05);
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(20, 40, 80, .05);
             overflow: hidden;
         }
 
         .card-header {
-            background: #ffffff;
-            font-size: 20px;
+            background: white;
+            font-size: 17px;
             font-weight: 750;
-            padding: 20px;
+            padding: 18px;
             border-bottom: 1px solid #e8edf5;
         }
 
@@ -117,60 +135,42 @@
             padding: 24px;
         }
 
-        h2 {
-            font-size: 30px;
-            font-weight: 800;
+        .recent-bookings-card {
+            margin-top: 25px;
+            padding: 12px;
+        }
+
+        .recent-bookings-card .card-header {
+            border: 0;
+            font-size: 14px;
         }
 
         .form-label {
-            font-size: 16px;
             font-weight: 700;
             margin-bottom: 8px;
         }
 
         .form-control,
         .form-select {
-            font-size: 17px;
-            padding: 13px 15px;
-            border-radius: 11px;
+            padding: 12px 14px;
+            border-radius: 10px;
             border: 1px solid #d7dfeb;
         }
 
         .form-control:focus,
         .form-select:focus {
             border-color: #3b82f6;
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, .12);
         }
 
         .btn {
-            font-size: 16px;
             font-weight: 700;
-            padding: 11px 18px;
-            border-radius: 10px;
-        }
-
-        .btn-primary {
-            background: #2563eb;
-            border-color: #2563eb;
-        }
-
-        .btn-success {
-            background: #16a34a;
-            border-color: #16a34a;
-        }
-
-        .btn-danger {
-            background: #dc3545;
-            border-color: #dc3545;
-        }
-
-        .btn-secondary {
-            background: #64748b;
-            border-color: #64748b;
+            padding: 10px 17px;
+            border-radius: 9px;
         }
 
         .table {
-            font-size: 16px;
+            font-size: 13px;
             margin-bottom: 0;
         }
 
@@ -178,34 +178,20 @@
             background: #eaf0fb;
             color: #243b5a;
             font-weight: 800;
-            padding: 18px 15px;
+            padding: 14px 12px;
             white-space: nowrap;
         }
 
         .table tbody td {
-            padding: 17px 15px;
+            padding: 13px 12px;
             vertical-align: middle;
-        }
-
-        .table tbody tr:hover {
-            background: #f7faff;
-        }
-
-        .action-buttons {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .action-buttons .btn {
-            padding: 8px 14px;
         }
 
         .status-badge {
             display: inline-block;
-            padding: 7px 12px;
+            padding: 6px 11px;
             border-radius: 20px;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 800;
         }
 
@@ -224,28 +210,17 @@
             background: #fef3c7;
         }
 
-        /* BOOKING ID */
-
         .booking-id-field {
             background: #f1f5f9 !important;
             color: #1d4ed8;
             font-weight: 800;
-            letter-spacing: 1px;
         }
-
-        .booking-id-info {
-            color: #64748b;
-            font-size: 14px;
-            margin-top: 7px;
-        }
-
-        /* SEATS */
 
         .seat-card {
             margin-top: 20px;
-            background: #ffffff;
+            background: white;
             border: 1px solid #e1e8f0;
-            border-radius: 16px;
+            border-radius: 15px;
             padding: 22px;
         }
 
@@ -264,52 +239,41 @@
         }
 
         .legend-box {
-            width: 22px;
-            height: 22px;
-            border-radius: 6px;
+            width: 20px;
+            height: 20px;
+            border-radius: 5px;
         }
 
-        .legend-available {
-            background: #22c55e;
-        }
-
-        .legend-selected {
-            background: #3b82f6;
-        }
-
-        .legend-booked {
-            background: #ef4444;
-        }
+        .legend-available { background: #22c55e; }
+        .legend-selected { background: #3b82f6; }
+        .legend-booked { background: #ef4444; }
 
         .driver-box {
             text-align: center;
             background: #dbeafe;
             border: 1px solid #bfdbfe;
             color: #1e40af;
-            border-radius: 12px;
-            padding: 14px;
-            font-size: 18px;
+            border-radius: 10px;
+            padding: 13px;
             font-weight: 800;
             max-width: 350px;
-            margin: 0 auto 25px;
+            margin: 0 auto 22px;
         }
 
         .seat-grid {
             display: grid;
-            grid-template-columns: repeat(4, 65px);
-            gap: 14px;
+            grid-template-columns: repeat(4, 60px);
+            gap: 13px;
             justify-content: center;
             padding: 15px;
         }
 
         .seat {
-            height: 58px;
-            border-radius: 12px;
-            font-size: 17px;
+            height: 55px;
+            border-radius: 10px;
             font-weight: 800;
             border: 2px solid transparent;
             cursor: pointer;
-            transition: 0.2s;
         }
 
         .seat.available {
@@ -321,7 +285,6 @@
         .seat.available:hover {
             background: #22c55e;
             color: white;
-            transform: scale(1.05);
         }
 
         .seat.selected {
@@ -341,66 +304,43 @@
             text-align: center;
             padding: 25px;
             color: #64748b;
-            font-size: 17px;
         }
 
         #selectedSeatDisplay {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 12px 18px;
+            border-radius: 9px;
             background: #eff6ff;
             color: #1d4ed8;
-            padding: 12px 18px;
-            border-radius: 10px;
-            display: inline-block;
-            font-size: 18px;
             font-weight: 800;
-            margin-top: 12px;
-        }
-
-        .message-box {
-            margin-bottom: 20px;
         }
 
         .filter-card {
-            margin-bottom: 25px;
+            margin-bottom: 24px;
         }
 
         .search-result-count {
-            font-size: 17px;
             font-weight: 700;
             color: #475569;
             margin-top: 18px;
         }
 
         footer {
-            margin-top: 50px;
+            margin-top: 45px;
             background: #142d4e;
             color: white;
         }
 
         @media (max-width: 768px) {
-            .hero {
-                padding: 22px;
-            }
-
-            .hero h1 {
-                font-size: 25px;
-            }
-
-            .stat-value {
-                font-size: 30px;
-            }
-
+            .hero { padding: 22px; }
+            .hero h1 { font-size: 24px; }
+            .card-body { padding: 16px; }
             .seat-grid {
-                grid-template-columns: repeat(4, 55px);
-                gap: 10px;
+                grid-template-columns: repeat(4, 52px);
+                gap: 9px;
             }
-
-            .seat {
-                height: 50px;
-            }
-
-            .card-body {
-                padding: 16px;
-            }
+            .seat { height: 48px; }
         }
     </style>
 </head>
@@ -423,25 +363,27 @@
         </button>
 
         <div class="collapse navbar-collapse" id="navMenu">
-
             <ul class="navbar-nav ms-auto">
 
                 <li class="nav-item">
-                    <a class="nav-link active" href="javascript:void(0)"
+                    <a class="nav-link active"
+                       href="javascript:void(0)"
                        onclick="showDashboard()">
                         📊 Dashboard
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="javascript:void(0)"
+                    <a class="nav-link"
+                       href="javascript:void(0)"
                        onclick="showNewBooking()">
                         ➕ New Booking
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="javascript:void(0)"
+                    <a class="nav-link"
+                       href="javascript:void(0)"
                        onclick="showAllBookings()">
                         📋 All Bookings
                     </a>
@@ -468,67 +410,54 @@
         </p>
     </div>
 
-    <!-- SUCCESS / ERROR MESSAGES -->
+    <!-- ALERT MESSAGE -->
     <div id="alertBox"></div>
 
-    <!-- ===================================== -->
     <!-- DASHBOARD -->
-    <!-- ===================================== -->
-
     <section id="dashboardSection" class="section active">
 
-        <div class="mb-4">
+        <div class="dashboard-heading">
             <h2>Dashboard</h2>
-            <p class="text-secondary">
-                Your bus booking overview at a glance.
-            </p>
+            <p>Your bus booking overview at a glance.</p>
         </div>
 
-        <div class="row g-4 mb-4">
+        <div class="row g-3 g-xl-4 mb-4">
 
-            <div class="col-12 col-md-6 col-xl-3">
-                <div class="card stat-card border-start border-primary border-5">
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="card dashboard-stat stat-blue">
                     <div class="card-body">
-                        <div class="stat-label">Total Bookings</div>
-                        <div class="stat-value text-primary" id="totalBookings">
-                            0
-                        </div>
+                        <div class="stat-label">TOTAL BOOKINGS</div>
+                        <div class="stat-value" id="totalBookings">0</div>
                         <div class="stat-icon">📋</div>
                     </div>
                 </div>
             </div>
 
-            <div class="col-12 col-md-6 col-xl-3">
-                <div class="card stat-card border-start border-success border-5">
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="card dashboard-stat stat-green">
                     <div class="card-body">
-                        <div class="stat-label">Today's Bookings</div>
-                        <div class="stat-value text-success" id="todayBookings">
-                            0
-                        </div>
+                        <div class="stat-label">TODAY'S BOOKINGS</div>
+                        <div class="stat-value" id="todayBookings">0</div>
                         <div class="stat-icon">📅</div>
                     </div>
                 </div>
             </div>
 
-            <div class="col-12 col-md-6 col-xl-3">
-                <div class="card stat-card border-start border-warning border-5">
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="card dashboard-stat stat-amber">
                     <div class="card-body">
-                        <div class="stat-label">Total Fare</div>
-                        <div class="stat-value text-warning" id="totalFare">
-                            ₹0
-                        </div>
-                        <div class="stat-icon">💰</div>
+                        <div class="stat-label">TOTAL FARE</div>
+                        <div class="stat-value" id="totalFare">₹0</div>
+                        <div class="stat-icon">₹</div>
                     </div>
                 </div>
             </div>
 
-            <div class="col-12 col-md-6 col-xl-3">
-                <div class="card stat-card border-start border-danger border-5">
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="card dashboard-stat stat-violet">
                     <div class="card-body">
-                        <div class="stat-label">Upcoming Journeys</div>
-                        <div class="stat-value text-danger" id="upcomingJourneys">
-                            0
-                        </div>
+                        <div class="stat-label">UPCOMING JOURNEYS</div>
+                        <div class="stat-value" id="upcomingJourneys">0</div>
                         <div class="stat-icon">🚌</div>
                     </div>
                 </div>
@@ -537,22 +466,26 @@
         </div>
 
         <!-- RECENT BOOKINGS -->
-        <div class="card">
+        <div class="card recent-bookings-card">
 
             <div class="card-header">
                 📌 Recent Bookings
+                <button type="button"
+                        class="btn btn-sm btn-outline-primary float-end"
+                        onclick="showAllBookings()">
+                    See all bookings
+                </button>
             </div>
 
             <div class="table-responsive">
                 <table class="table table-hover align-middle">
-
                     <thead>
                         <tr>
-                            <th>ID</th>
+                            <th>Booking ID</th>
                             <th>Passenger</th>
                             <th>Bus Number</th>
                             <th>Route</th>
-                            <th>Date</th>
+                            <th>Travel Date</th>
                             <th>Seat</th>
                             <th>Fare</th>
                             <th>Status</th>
@@ -561,23 +494,19 @@
 
                     <tbody id="recentBookingsTable">
                         <tr>
-                            <td colspan="8" class="text-center text-secondary">
+                            <td colspan="8"
+                                class="text-center text-secondary py-4">
                                 Loading bookings...
                             </td>
                         </tr>
                     </tbody>
-
                 </table>
             </div>
-
         </div>
 
     </section>
 
-    <!-- ===================================== -->
-    <!-- NEW BOOKING -->
-    <!-- ===================================== -->
-
+    <!-- NEW BOOKING SECTION -->
     <section id="bookingFormSection" class="section">
 
         <div class="mb-4">
@@ -597,14 +526,14 @@
 
                 <form id="busBookingForm">
 
-                    <div class="row g-4">
+                    <input type="hidden" id="bookingId">
 
-                        <!-- Database ID -->
-                        <input type="hidden" id="bookingId">
+                    <div class="row g-4">
 
                         <!-- BOOKING ID -->
                         <div class="col-12 col-md-6">
-                            <label class="form-label" for="bookingDisplayId">
+                            <label class="form-label"
+                                   for="bookingDisplayId">
                                 Booking ID
                             </label>
 
@@ -613,15 +542,12 @@
                                    id="bookingDisplayId"
                                    value="Generated after confirmation"
                                    readonly>
-
-                            <div class="booking-id-info">
-                                
-                            </div>
                         </div>
 
-                        <!-- Passenger -->
+                        <!-- PASSENGER NAME -->
                         <div class="col-12 col-md-6">
-                            <label class="form-label" for="passengerName">
+                            <label class="form-label"
+                                   for="passengerName">
                                 Passenger Name
                             </label>
 
@@ -629,62 +555,189 @@
                                    class="form-control"
                                    id="passengerName"
                                    placeholder="Enter passenger name"
+                                   maxlength="60"
+                                   autocomplete="off"
+                                   pattern="[A-Za-z]+( [A-Za-z]+)*"
+                                   title="Only English letters and single spaces are allowed."
                                    required>
+
+                            <small id="passengerNameError"
+                                   class="text-danger"
+                                   aria-live="polite"></small>
                         </div>
 
-                        <!-- Bus Number -->
+                        <!-- GENDER -->
+                        <div class="col-12 col-md-6">
+                            <label class="form-label d-block">
+                                Gender
+                            </label>
+
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input"
+                                       type="radio"
+                                       name="gender"
+                                       id="genderMale"
+                                       value="Male"
+                                       required>
+                                <label class="form-check-label"
+                                       for="genderMale">
+                                    Male
+                                </label>
+                            </div>
+
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input"
+                                       type="radio"
+                                       name="gender"
+                                       id="genderFemale"
+                                       value="Female"
+                                       required>
+                                <label class="form-check-label"
+                                       for="genderFemale">
+                                    Female
+                                </label>
+                            </div>
+
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input"
+                                       type="radio"
+                                       name="gender"
+                                       id="genderOthers"
+                                       value="Others"
+                                       required>
+                                <label class="form-check-label"
+                                       for="genderOthers">
+                                    Others
+                                </label>
+                            </div>
+
+                            <div id="genderError"
+                                 class="text-danger small"></div>
+                        </div>
+
+                        <!-- BUS NUMBER -->
                         <div class="col-12 col-md-6">
                             <label class="form-label" for="busNumber">
                                 Bus Number
                             </label>
 
-                            <input type="text"
-                                   class="form-control"
-                                   id="busNumber"
-                                   placeholder="KA01AB1234"
-                                   required>
+                            <select class="form-select"
+                                    id="busNumber"
+                                    required>
+                                <option value="">Select Bus Number</option>
+                            </select>
                         </div>
 
-                        <!-- Bus Type -->
+                        <!-- BUS TYPE -->
                         <div class="col-12 col-md-6">
                             <label class="form-label" for="busType">
                                 Bus Type
                             </label>
 
-                            <select class="form-select" id="busType" required>
+                            <select class="form-select"
+                                    id="busType"
+                                    required>
                                 <option value="">Select Bus Type</option>
                                 <option value="NON_SLEEPER">Non-Sleeper</option>
                                 <option value="SLEEPER">Sleeper</option>
                             </select>
                         </div>
 
-                        <!-- Source -->
+                        <!-- SOURCE -->
                         <div class="col-12 col-md-6">
                             <label class="form-label" for="source">
-                                Source
+                                Source District
                             </label>
 
-                            <input type="text"
-                                   class="form-control"
-                                   id="source"
-                                   placeholder="Departure city"
-                                   required>
+                            <select class="form-select"
+                                    id="source"
+                                    required>
+                                <option value="">Select Source District</option>
+                                <option value="Bagalkote">Bagalkote</option>
+                                <option value="Ballari">Ballari</option>
+                                <option value="Belagavi">Belagavi</option>
+                                <option value="Bengaluru Rural">Bengaluru Rural</option>
+                                <option value="Bengaluru South">Bengaluru South</option>
+                                <option value="Bengaluru Urban">Bengaluru Urban</option>
+                                <option value="Bidar">Bidar</option>
+                                <option value="Chamarajanagar">Chamarajanagar</option>
+                                <option value="Chikkaballapura">Chikkaballapura</option>
+                                <option value="Chikkamagaluru">Chikkamagaluru</option>
+                                <option value="Chitradurga">Chitradurga</option>
+                                <option value="Dakshina Kannada">Dakshina Kannada</option>
+                                <option value="Davanagere">Davanagere</option>
+                                <option value="Dharwad">Dharwad</option>
+                                <option value="Gadag">Gadag</option>
+                                <option value="Hassan">Hassan</option>
+                                <option value="Haveri">Haveri</option>
+                                <option value="Kalaburagi">Kalaburagi</option>
+                                <option value="Kodagu">Kodagu</option>
+                                <option value="Kolar">Kolar</option>
+                                <option value="Koppal">Koppal</option>
+                                <option value="Mandya">Mandya</option>
+                                <option value="Mysuru">Mysuru</option>
+                                <option value="Raichur">Raichur</option>
+                                <option value="Shivamogga">Shivamogga</option>
+                                <option value="Tumakuru">Tumakuru</option>
+                                <option value="Udupi">Udupi</option>
+                                <option value="Uttara Kannada">Uttara Kannada</option>
+                                <option value="Vijayanagara">Vijayanagara</option>
+                                <option value="Vijayapura">Vijayapura</option>
+                                <option value="Yadgir">Yadgir</option>
+                            </select>
+
+                            <small id="sourceError"
+                                   class="text-danger"></small>
                         </div>
 
-                        <!-- Destination -->
+                        <!-- DESTINATION -->
                         <div class="col-12 col-md-6">
                             <label class="form-label" for="destination">
-                                Destination
+                                Destination District
                             </label>
 
-                            <input type="text"
-                                   class="form-control"
-                                   id="destination"
-                                   placeholder="Arrival city"
-                                   required>
+                            <select class="form-select"
+                                    id="destination"
+                                    required>
+                                <option value="">Select Destination District</option>
+                                <option value="Bagalkote">Bagalkote</option>
+                                <option value="Ballari">Ballari</option>
+                                <option value="Belagavi">Belagavi</option>
+                                <option value="Bengaluru Rural">Bengaluru Rural</option>
+                                <option value="Bengaluru South">Bengaluru South</option>
+                                <option value="Bengaluru Urban">Bengaluru Urban</option>
+                                <option value="Bidar">Bidar</option>
+                                <option value="Chamarajanagar">Chamarajanagar</option>
+                                <option value="Chikkaballapura">Chikkaballapura</option>
+                                <option value="Chikkamagaluru">Chikkamagaluru</option>
+                                <option value="Chitradurga">Chitradurga</option>
+                                <option value="Dakshina Kannada">Dakshina Kannada</option>
+                                <option value="Davanagere">Davanagere</option>
+                                <option value="Dharwad">Dharwad</option>
+                                <option value="Gadag">Gadag</option>
+                                <option value="Hassan">Hassan</option>
+                                <option value="Haveri">Haveri</option>
+                                <option value="Kalaburagi">Kalaburagi</option>
+                                <option value="Kodagu">Kodagu</option>
+                                <option value="Kolar">Kolar</option>
+                                <option value="Koppal">Koppal</option>
+                                <option value="Mandya">Mandya</option>
+                                <option value="Mysuru">Mysuru</option>
+                                <option value="Raichur">Raichur</option>
+                                <option value="Shivamogga">Shivamogga</option>
+                                <option value="Tumakuru">Tumakuru</option>
+                                <option value="Udupi">Udupi</option>
+                                <option value="Uttara Kannada">Uttara Kannada</option>
+                                <option value="Vijayanagara">Vijayanagara</option>
+                                <option value="Vijayapura">Vijayapura</option>
+                                <option value="Yadgir">Yadgir</option>
+                            </select>
+
+                            <small id="destinationError"
+                                   class="text-danger"></small>
                         </div>
 
-                        <!-- Date -->
+                        <!-- TRAVEL DATE -->
                         <div class="col-12 col-md-6">
                             <label class="form-label" for="travelDate">
                                 Travel Date
@@ -696,7 +749,7 @@
                                    required>
                         </div>
 
-                        <!-- Seat Number -->
+                        <!-- SEAT NUMBER -->
                         <div class="col-12 col-md-6">
                             <label class="form-label" for="seatNumber">
                                 Seat Number
@@ -712,7 +765,7 @@
                                    required>
                         </div>
 
-                        <!-- Fare -->
+                        <!-- TICKET FARE -->
                         <div class="col-12 col-md-6">
                             <label class="form-label" for="ticketFare">
                                 Ticket Fare (₹)
@@ -767,7 +820,7 @@
 
                     </div>
 
-                    <!-- BUTTONS -->
+                    <!-- FORM BUTTONS -->
                     <div class="d-flex flex-wrap gap-3 mt-4">
 
                         <button type="submit"
@@ -791,10 +844,7 @@
 
     </section>
 
-    <!-- ===================================== -->
-    <!-- ALL BOOKINGS -->
-    <!-- ===================================== -->
-
+    <!-- ALL BOOKINGS SECTION -->
     <section id="allBookingsSection" class="section">
 
         <div class="mb-4">
@@ -827,7 +877,7 @@
 
                 <div class="row g-3">
 
-                    <!-- BUS TYPE -->
+                    <!-- BUS TYPE FILTER -->
                     <div class="col-12 col-md-6 col-xl-3">
                         <label class="form-label" for="filterBusType">
                             Bus Type
@@ -840,7 +890,7 @@
                         </select>
                     </div>
 
-                    <!-- DATE -->
+                    <!-- DATE FILTER -->
                     <div class="col-12 col-md-6 col-xl-3">
                         <label class="form-label" for="filterTravelDate">
                             Travel Date
@@ -851,7 +901,7 @@
                                id="filterTravelDate">
                     </div>
 
-                    <!-- SOURCE -->
+                    <!-- SOURCE FILTER -->
                     <div class="col-12 col-md-6 col-xl-3">
                         <label class="form-label" for="filterSource">
                             Source
@@ -863,7 +913,7 @@
                                placeholder="Filter source">
                     </div>
 
-                    <!-- DESTINATION -->
+                    <!-- DESTINATION FILTER -->
                     <div class="col-12 col-md-6 col-xl-3">
                         <label class="form-label" for="filterDestination">
                             Destination
@@ -877,7 +927,7 @@
 
                 </div>
 
-                <!-- SORT & ACTIONS -->
+                <!-- SORT AND ACTIONS -->
                 <div class="row g-3 align-items-end mt-2">
 
                     <div class="col-12 col-md-6 col-xl-5">
@@ -886,43 +936,15 @@
                         </label>
 
                         <select class="form-select" id="bookingSort">
-
-                            <option value="newest">
-                                Newest Booking First
-                            </option>
-
-                            <option value="oldest">
-                                Oldest Booking First
-                            </option>
-
-                            <option value="nameAsc">
-                                Passenger Name A–Z
-                            </option>
-
-                            <option value="nameDesc">
-                                Passenger Name Z–A
-                            </option>
-
-                            <option value="dateAsc">
-                                Travel Date Earliest
-                            </option>
-
-                            <option value="dateDesc">
-                                Travel Date Latest
-                            </option>
-
-                            <option value="fareAsc">
-                                Fare Low–High
-                            </option>
-
-                            <option value="fareDesc">
-                                Fare High–Low
-                            </option>
-
-                            <option value="busAsc">
-                                Bus Number A–Z
-                            </option>
-
+                            <option value="newest">Newest Booking First</option>
+                            <option value="oldest">Oldest Booking First</option>
+                            <option value="nameAsc">Passenger Name A–Z</option>
+                            <option value="nameDesc">Passenger Name Z–A</option>
+                            <option value="dateAsc">Travel Date Earliest</option>
+                            <option value="dateDesc">Travel Date Latest</option>
+                            <option value="fareAsc">Fare Low–High</option>
+                            <option value="fareDesc">Fare High–Low</option>
+                            <option value="busAsc">Bus Number A–Z</option>
                         </select>
                     </div>
 
@@ -957,8 +979,8 @@
         <!-- BOOKINGS TABLE -->
         <div class="card">
 
-            <div class="card-header d-flex justify-content-between align-items-center">
-                <span>📋 Booking Records</span>
+            <div class="card-header">
+                📋 Booking Records
             </div>
 
             <div class="table-responsive">
@@ -983,7 +1005,8 @@
 
                     <tbody id="allBookingsTable">
                         <tr>
-                            <td colspan="11" class="text-center text-secondary">
+                            <td colspan="11"
+                                class="text-center text-secondary">
                                 Loading bookings...
                             </td>
                         </tr>
@@ -992,7 +1015,6 @@
                 </table>
 
             </div>
-
         </div>
 
     </section>
@@ -1002,7 +1024,9 @@
 <!-- FOOTER -->
 <footer class="text-center py-4">
     <div class="container">
-        <p class="mb-1 fw-bold">🚌 BusGo Booking Management System</p>
+        <p class="mb-1 fw-bold">
+            🚌 BusGo Booking Management System
+        </p>
         <small>Spring Boot · REST API · H2 Database</small>
     </div>
 </footer>
